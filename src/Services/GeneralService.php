@@ -58,15 +58,18 @@ class GeneralService extends AbstractService
      *
      * @param string $currencyFrom Source currency
      * @param string $currencyTo Target currency
+     * @param array $options
      * @return array
      * @throws ApiException
      */
-    public function getMinAmount(string $currencyFrom, string $currencyTo): array
+    public function getMinAmount(string $currencyFrom, string $currencyTo, array $options = []): array
     {
-        return $this->get('min-amount', [
+        $data = array_merge([
             'currency_from' => $currencyFrom,
             'currency_to' => $currencyTo
-        ]);
+        ], $options);
+
+        return $this->get('min-amount', $data);
     }
 
     /**
